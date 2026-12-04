@@ -1,0 +1,7 @@
+variant,control,seed,delta_bpb
+rmsnorm_rope,textbook_gpt,42,-0.37137116715218665
+rmsnorm_rope,textbook_gpt,1337,-0.36658369098485366
+wsd_adamw,rmsnorm_rope,42,-0.025397047452583532
+wsd_adamw,rmsnorm_rope,1337,-0.025872311630212863
+muon_wsd,wsd_adamw,42,-0.19742347134734306
+muon_wsd,wsd_adamw,1337,-0.20410371683899875

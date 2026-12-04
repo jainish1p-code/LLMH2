@@ -1,0 +1,15 @@
+# Match d256_l4 in hw2_scaling and double the token budget.
+name: hw2_more_tokens
+base: ../laptop/L4q_gpt_fineweb_quick.yaml
+seeds: [1337]
+common:
+  train.max_steps: 2000
+  train.max_time_sec: 0
+  train.eval_every: 100
+  train.eval_tokens: 131072
+  eval.final_eval_tokens: 524288
+  eval.sample_tokens: 0
+runs:
+  - name: d256_l4_double_tokens
+    overrides: {train.optimizer: adamw, train.schedule: cosine, model.norm: rmsnorm,
+                model.pos: rope, model.mlp: gelu, model.bias: false}

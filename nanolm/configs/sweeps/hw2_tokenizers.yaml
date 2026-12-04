@@ -1,0 +1,18 @@
+# Five of the laptop tokenizer sweep variants at the original token budget.
+name: hw2_tokenizers
+base: ../laptop/L3_tokenizer.yaml
+seeds: [1337]
+common:
+  train.max_time_sec: 0
+  eval.sample_tokens: 0
+runs:
+  - name: char
+    overrides: {data.tokenizer: char}
+  - name: byte
+    overrides: {data.tokenizer: byte}
+  - name: sp_bpe_512
+    overrides: {data.tokenizer: "sp_train:bpe:512"}
+  - name: sp_bpe_2048
+    overrides: {data.tokenizer: "sp_train:bpe:2048"}
+  - name: word_8192
+    overrides: {data.tokenizer: "word:8192"}

@@ -1,0 +1,27 @@
+# HW2 Part 2: controlled FineWeb recipe comparison at L4q size.
+# The WSD+AdamW row is the control that separates schedule from optimizer.
+name: hw2_recipe
+base: ../laptop/L4q_gpt_fineweb_quick.yaml
+seeds: [1337, 42]
+common:
+  train.max_time_sec: 0
+  train.eval_every: 100
+  train.eval_tokens: 131072
+  eval.final_eval_tokens: 524288
+  eval.sample_tokens: 0
+runs:
+  - name: textbook_gpt
+    overrides: {model.norm: layernorm, model.pos: learned, model.mlp: gelu, model.bias: true,
+                train.optimizer: adamw, train.schedule: cosine}
+  - name: rmsnorm_rope
+    overrides: {model.norm: rmsnorm, model.pos: rope, model.mlp: gelu, model.bias: false,
+                train.optimizer: adamw, train.schedule: cosine}
+  - name: wsd_adamw
+    overrides: {model.norm: rmsnorm, model.pos: rope, model.mlp: gelu, model.bias: false,
+                train.optimizer: adamw, train.schedule: wsd, train.warmdown_frac: 0.3,
+                train.min_lr_frac: 0.0}
+  - name: muon_wsd
+    overrides: {model.norm: rmsnorm, model.pos: rope, model.mlp: gelu, model.bias: false,
+                train.optimizer: muon, train.matrix_lr: 0.02, train.lr: 3e-3,
+                train.embed_lr: 3e-3, train.schedule: wsd, train.warmdown_frac: 0.3,
+                train.min_lr_frac: 0.0}

@@ -1,0 +1,11 @@
+# Compare with word_8192 in hw2_tokenizers at the same seed and token budget.
+# Increased dropout is the sole experimental change.
+name: hw2_tokenizer_fix
+base: ../laptop/L3_tokenizer.yaml
+seeds: [1337]
+common:
+  train.max_time_sec: 0
+  eval.sample_tokens: 0
+runs:
+  - name: word_8192_dropout_03
+    overrides: {data.tokenizer: "word:8192", model.dropout: 0.3}
